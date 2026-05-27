@@ -5,29 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Artykuły</title>
   </head>
-  <body>
-    <h1>Lista artykułów</h1>
-    <div id="list-of-articles"></div>
-    <h2>Dodaj nowy artykuł</h2>
-    <form id="add-article">
+
+  <body class ="bg-gray-100 p-5">
+    <template id="article-template">
+        <div class="py-4">
+            <h3 class="tail-title text-2xl font-bold text-gray-900"></h3>
+            <h4 class="tail-subtitle text-lg text-gray-600"></h4>
+            <p class="text-sm text-gray-400 my-1">
+                Autor: <span class="tail-author"></span> | Data: <span class="tail-date"></span>
+            </p>
+            <p class="tail-content text-base text-gray-700 mt-2"></p>
+            <hr class="mt-4 border-gray-200" />
+        </div>
+    </template>
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-3xl font-bold mb-5 text-pink-600">Lista artykułów</h1>
+
+    <div class="mb-5">
+      <label for="sort-articles" class="block text-sm font-medium text-gray-700 mb-1">Sortuj artykuły:</label>
+      <select id="sort-articles" class="w-full border p-2 rounded border-gray-200 bg-white">
+        <option value="created_at.asc">po dacie rosnąco</option>
+        <option value="created_at.desc">po dacie malejąco</option>
+        <option value="title.asc">po nazwie alfabetycznie</option>
+      </select>
+    </div>
+
+    <div id="list-of-articles" class="space-y-4"></div>
+    <h2 class="text-2xl font-bold text-pink-500 mb-4">Dodaj nowy artykuł</h2>
+    <form id="add-article" class="space-y-3">
       <div>
         <label for="title">Tytuł:</label><br>
-        <input type="text" id="title" required>
+        <input class="w-full border p-2 rounded border-gray-200" type="text" id="title" required>
       </div>
+
       <div>
         <label for="subtitle">Podtytuł:</label><br>
-        <input type="text" id="subtitle" required>
+        <input class="w-full border p-2 rounded border-gray-200" type="text" id="subtitle" required>
       </div>
       <div>
         <label for="author">Autor:</label><br>
-        <input type="text" id="author" required>
+        <input class="w-full border p-2 rounded border-gray-200" type="text" id="author" required>
       </div>
       <div>
-        <label for="content">Treść:</label><br>
-        <textarea id="content" rows="5" required></textarea>
+        <label for="created_at">Data utworzenia (opcjonalnie):</label><br>
+        <input class="w-full border p-2 rounded border-gray-200" type="datetime-local" id="created_at">
       </div>
-      <button type="submit">Dodaj artykuł</button>
+      
+      <div>
+        <label for="content">Treść:</label><br>
+        <textarea class="w-full border p-2 rounded border-gray-200" id="content" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="w-full bg-pink-400 text-white p-2 rounded">Dodaj artykuł</button>
     </form>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+
