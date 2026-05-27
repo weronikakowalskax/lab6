@@ -1,13 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>project6</title>
+    <title>Artykuły</title>
   </head>
   <body>
-    <div id="app"></div>
+    <h1>Lista artykułów</h1>
+    <div id="list-of-articles"></div>
+    <h2>Dodaj nowy artykuł</h2>
+    <form id="add-article">
+      <div>
+        <label for="title">Tytuł:</label><br>
+        <input type="text" id="title" required>
+      </div>
+      <div>
+        <label for="subtitle">Podtytuł:</label><br>
+        <input type="text" id="subtitle" required>
+      </div>
+      <div>
+        <label for="author">Autor:</label><br>
+        <input type="text" id="author" required>
+      </div>
+      <div>
+        <label for="content">Treść:</label><br>
+        <textarea id="content" rows="5" required></textarea>
+      </div>
+      <button type="submit">Dodaj artykuł</button>
+    </form>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
